@@ -2,13 +2,15 @@
 
 # Keyboard Logo Fix
 
-在 macOS 上恢复 SCC100、FMate98 键盘的自定义 LOGO 灯效。
+在 macOS 上恢复 SCC100、FMate98 键盘的自定义 LOGO 灯效（修复 LOGO 灯变绿、灯效丢失）。
 
 **简体中文** · [English](README.en.md)
 
 </div>
 
-![白色陶瓷键盘，LOGO 灯亮着自定义灯效](assets/readme-hero.png)
+![SCC100 白色陶瓷键盘连接 Mac 后，LOGO 灯保持键盘中保存的自定义灯效](assets/readme-hero.png)
+
+Keyboard Logo Fix 是免费开源（MIT）的 macOS 小工具，用于修复 SCC100、FMate98 键盘接入 Mac 后 LOGO 灯变绿、自定义灯效消失的问题。支持 USB 有线和蓝牙（BLE）连接，Apple Silicon 与 Intel 通用，要求 macOS 12 及以上，可用 Homebrew 安装。
 
 部分 HID 键盘连接到 Mac 后，macOS 会向键盘写入绿色指示灯状态，覆盖键盘上已保存的
 LOGO 灯效。Keyboard Logo Fix 只负责解除这一覆盖，使键盘恢复为已保存的灯效。它不设置
@@ -135,6 +137,29 @@ git push origin v0.2.5
 - 目前只匹配 USB `258A:010C` 和 BLE `3554:FA07`；
 - 其他蓝牙配对方式和 2.4G 接收器尚未测试；
 - 第一次运行需要手动授权“输入监控”。
+
+## 常见问题
+
+**键盘接上 Mac 后 LOGO 灯变成绿色或灯效不见了，是什么原因？**
+部分 HID 键盘连接后，macOS 会向键盘写入绿色指示灯状态，覆盖键盘里保存的 LOGO 灯效。Keyboard Logo Fix 在键盘接入、重新连接和 Mac 唤醒时解除这一覆盖，让键盘回到自己保存的灯效。
+
+**它会改变或设置灯效吗？**
+不会。它不设置颜色或动画，也不刷固件、不改键位，恢复的始终是键盘中已存储的灯效。
+
+**免费吗？安全吗？**
+免费，开源，采用 [MIT](LICENSE) 许可证。程序不联网、不记录按键。发布包经过签名和公证。
+
+**为什么要在「输入监控」里授权？**
+App 需要访问键盘的 HID 设备才能发送恢复报告，首次运行时请在「系统设置 › 隐私与安全性 › 输入监控」中允许，然后重新打开 App。
+
+**支持哪些 macOS 和 Mac？**
+macOS 12 及以上，Apple Silicon 与 Intel 通用。
+
+**我的键盘不在支持列表里，能用吗？**
+目前只匹配 USB `258A:010C` 和 BLE `3554:FA07`。VID/PID 和报告协议相同的键盘通常也可以使用，但尚未经过实机验证；标识不同的设备不会被识别。
+
+**怎么卸载？**
+`brew uninstall --cask keyboard-logo-fix`，或把 App 拖入废纸篓。卸载前可先运行 `"/Applications/Keyboard Logo Fix.app/Contents/MacOS/Keyboard Logo Fix" --uninstall` 移除后台服务；该命令只移除后台服务，连接偏好和日志（见上文「工作原理」）需手动删除。
 
 ## 许可证
 
